@@ -1,6 +1,6 @@
 package me.advent2026
 
-import kotlin.time.measureTimedValue
+import kotlin.time.measureTime
 
 class DecemberTwo {
     private val seq = "roygbv"
@@ -57,13 +57,13 @@ fun main() {
         ?.trim()
         ?: throw IllegalStateException("input is not found")
 
-    measureTimedValue {
-        val s = DecemberTwo()
+    val s = DecemberTwo()
+    measureTime {
         val distance = s.distance(input)
         println("Distance = $distance")
         val maximized = s.maximize(input)
         println("Maximized = $maximized")
     }.also {
-        println("Elapse ${it.duration}")
+        println("Elapse ${it}")
     }
 }

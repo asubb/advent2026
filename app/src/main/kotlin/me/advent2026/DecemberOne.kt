@@ -1,6 +1,7 @@
 package me.advent2026
 
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.measureTime
 
 class DecemberOne {
 
@@ -23,12 +24,13 @@ class DecemberOne {
 }
 
 fun main() {
-    val s = System.currentTimeMillis()
     DecemberOne().apply {
         val l = parse("/DecemberOne/input.txt")
-        println("part 1 = ${solve(l)}")
-        println("part 2 = ${solve(l, least = true)}")
+        measureTime {
+            println("part 1 = ${solve(l)}")
+            println("part 2 = ${solve(l, least = true)}")
+        }.also {
+            println("Elapsed $it")
+        }
     }
-    val d = System.currentTimeMillis() - s
-    println("Elapsed ${d.milliseconds}")
 }
