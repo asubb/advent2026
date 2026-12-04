@@ -47,7 +47,7 @@ class DecemberFourSpec : DescribeSpec({
                         ??
                         ?????
                         ?r??v?r
-                   """.lines().joinToString("").count() shouldBe 16
+                   """.lines().joinToString("") { it.trim() }.count() shouldBe 16
                 }
             }
         }
