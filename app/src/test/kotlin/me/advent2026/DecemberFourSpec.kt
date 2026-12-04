@@ -17,16 +17,37 @@ class DecemberFourSpec : DescribeSpec({
                     "?rv".count() shouldBe 2
                 }
                 it("should count ex.3") {
-                   "o??v???y".count() shouldBe 5
+                    "o??v???y".count() shouldBe 5
                 }
                 it("should count ex.4") {
-                   "??bg?v??".count() shouldBe 4
+                    "??bg?v??".count() shouldBe 4
                 }
                 it("should count ex.5") {
                     "??b?????".count() shouldBe 1
                 }
                 it("should count ex.6") {
                     "???".count() shouldBe 1
+                }
+            }
+
+            context("part two example") {
+                it("should count long barcode example") {
+                    """
+                        rro??
+                        ?g
+                        ?g???
+                        ??r?????
+                        ??g?
+                        ??
+                        yy?v?o
+                        ???v
+                        b?g??
+                        ?y??v?or
+                        ????r?o
+                        ??
+                        ?????
+                        ?r??v?r
+                   """.lines().joinToString("").count() shouldBe 16
                 }
             }
         }

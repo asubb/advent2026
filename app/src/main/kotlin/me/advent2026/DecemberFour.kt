@@ -1,54 +1,13 @@
 package me.advent2026
 
-import java.util.LinkedList
-import java.util.Queue
-import kotlin.collections.forEach
-import kotlin.collections.hashSetOf
-import kotlin.collections.isNotEmpty
-import kotlin.collections.plusAssign
 import kotlin.time.measureTime
 
 class DecemberFour {
 
     fun countInstructions(barcode: String): Int {
-        val alphabet = barcode.filter { it != '?' }.toSet().takeIf { it.isNotEmpty() } ?: setOf('r')
-        val barcodesToProcess: Queue<String> = LinkedList()
-        val possibleBarcodes = hashSetOf<String>()
-        barcodesToProcess += barcode
+        val alphabet = (barcode.filter { it != '?' }.toSet().takeIf { it.isNotEmpty() } ?: setOf('r')).toTypedArray()
 
-        while (true) {
-            val newBarcodes = hashSetOf<String>()
-            while (barcodesToProcess.isNotEmpty()) {
-                val barcode = barcodesToProcess.poll()
-                val wildcardIdx = barcode.indexOf('?')
-                if (wildcardIdx >= 0) {
-                    alphabet.forEach { a ->
-                        newBarcodes += barcode.asSequence()
-                            .mapIndexed { index, ch ->
-                                if (index == wildcardIdx) {
-                                    a
-                                } else {
-                                    ch
-                                }
-                            }
-                            .joinToString("")
-                    }
-                } else {
-                    possibleBarcodes += barcode
-                }
-            }
-            if (newBarcodes.isEmpty()) break
-            newBarcodes.forEach {
-                if (it.contains('?')) {
-                    barcodesToProcess += it
-                } else {
-                    possibleBarcodes += it
-                }
-            }
-        }
-
-        var minimumLength = Integer.MAX_VALUE
-        possibleBarcodes.forEach { barcode ->
+        fun shortestInstructionFor(barcode: String): Int {
             var currentLength = 1
             while (currentLength <= barcode.length) {
                 val currentInstructions = barcode.substring(0, currentLength)
@@ -71,11 +30,57 @@ class DecemberFour {
                 currentLength++
             }
 
-            if (currentLength < minimumLength) {
-                minimumLength = currentLength
-            }
-
+            return currentLength
         }
+
+        var minimumLength = Integer.MAX_VALUE
+
+        val wildcardCount = barcode.count { it == '?' }
+        val substitutions = IntArray(wildcardCount) { 0 }
+
+        fun applySubstitutions(): String {
+            var subIndex = 0
+            return barcode.asSequence()
+                .map { ch ->
+                    if (ch == '?') {
+                        alphabet[substitutions[subIndex++]]
+                    } else {
+                        ch
+                    }
+                }
+                .joinToString("")
+        }
+
+        fun incSub(): Boolean {
+            if (wildcardCount == 0) {
+                return false
+            }
+            var i = 0
+            while (true) {
+                val c = (substitutions[i] + 1) % alphabet.size
+                substitutions[i] = c
+                if (c != 0) {
+                    break
+                }
+                i++
+                if (i == substitutions.size) {
+                    return false
+                }
+            }
+            return true
+        }
+
+        var c = 0L
+        do {
+            val barcode = applySubstitutions()
+            val a = shortestInstructionFor(barcode)
+            if (a < minimumLength) {
+                minimumLength = a
+            }
+            if ((c++) % 1000L == 0L) {
+                println(c)
+            }
+        } while (incSub())
 
         return minimumLength
     }
