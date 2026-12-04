@@ -44,7 +44,6 @@ class DecemberFour {
 
         if (1 == 1) {
             (1 until barcode.length).forEach { currentSize ->
-                println("${LocalDateTime.now()} --> $currentSize")
                 var pieces = barcode.length / currentSize
                 if (barcode.length % currentSize != 0) {
                     pieces++
@@ -52,7 +51,6 @@ class DecemberFour {
                 val chunks = Array(pieces) {
                     barcode.toCharArray(it * currentSize, min(barcode.length, (it + 1) * currentSize))
                 }
-                println("chunks=${chunks.joinToString { it.concatToString() }}")
                 var i = 0
                 var allMatch = true
                 while (i < currentSize) {
